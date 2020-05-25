@@ -1,0 +1,50 @@
+Simple
+         return new Entity("Product", this.getProductURL(), [
+            new Field("id", "string"),
+            new Field("value", "float"),
+            new Field("isAvailable", "boolean"),
+            new Field("stock", "int"),
+            new Field("attributes", "object")
+         ]);
+
+Nested
+
+        const invoiceEntity = new Entity("Invoice", this.getInvoiceURL(), [
+            new Field("id", "string"),
+            new RelationField("client", clientEntity, "clientId"),
+            new Field("total", "int"),
+            new ArrayField("items", "object")
+        ]);
+
+Nested - Array
+
+        const invoiceEntity = new Entity("Invoice", this.getInvoiceURL(), [
+            new Field("id", "string"),
+            new RelationField("client", clientEntity, "clientId"),
+            new Field("total", "int"),
+            new ArrayField("items", "object")
+        ]);
+
+Reference
+        const clientEntity = new Entity("Client", this.getClientURL(), [
+            new Field("id", "string"),
+            new Field("name", "string")
+        ]);
+        const invoiceEntity = new Entity("Invoice", this.getInvoiceURL(), [
+            new Field("id", "string"),
+            new RelationField("client", clientEntity, "clientId"),
+            new Field("total", "int"),
+            new ArrayField("items", "object")
+        ]);
+
+Reference - Array
+        const clientEntity = new Entity("Client", this.getClientURL(), [
+            new Field("id", "string"),
+            new Field("name", "string")
+        ]);
+        const invoiceEntity = new Entity("Invoice", this.getInvoiceURL(), [
+            new Field("id", "string"),
+            new RelationField("client", clientEntity, "clientId"),
+            new Field("total", "int"),
+            new ArrayField("items", "object")
+        ]);
